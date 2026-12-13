@@ -56,8 +56,10 @@ These need no runs, only reading:
 - **Fixes needed**: a numbered fix list with `path:line`, what and why, each marked when it changes
   behaviour. Run `build` with it, then one `reviewer` with the lens `verify`, plus `acceptance` when
   a fix changes behaviour.
-- At most two fix rounds. After that, ship if no blocker is open and list the rest in the pull
-  request; open blockers go to the person.
+- At most two fix rounds; each one is a correction of the agent. After that, ship if no blocker is
+  open and list the rest in the pull request. A blocker still open after two rounds gets no third
+  fix list: `build` gives a fresh agent the reworked plan, and its work gets a full review and its
+  own two rounds. Blockers still open after those go to the person.
 - A plan reworked by `ci-fix` after two failed CI rounds is reviewed like any other, without waiting
   for the person's yes; the person already has the diagnosis.
 - **Approved**: record it in the plan and run `ship`.

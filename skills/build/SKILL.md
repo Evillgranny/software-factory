@@ -9,12 +9,20 @@ Dispatch the agent whose area the plan touches: `backend`, `frontend`, or `copyw
 change. Give it the plan and, for a plan with parts, which part. Nothing else: not your opinion of
 the work.
 
+- **Small task**: one agent gets the brief and does the whole task: it finds the place itself, with
+  no scouts. If the task turns out bigger than the brief, it stops and reports, and the task goes
+  back to `plan`.
 - **Parts**: one agent per part, each on top of the commits of the earlier parts. Only the last part
   runs the manual check on localhost; earlier parts stop after the automated checks.
 - **Fix round**: when the arguments contain a fix list from review, the agent applies exactly those
   items, runs the checks for the touched files, repeats the manual check only for items that change
   behaviour, and commits. An item that needs a new setting, module or API is not a fix: it goes back
   to the plan.
+- **Two corrections, then a fresh agent**: every fix round is a correction. An item still open
+  after two rounds does not get a third fix list: the fix lists and the code on the branch carry the
+  wrong turns. When it must still be fixed, write into the plan what the two rounds showed (see
+  `plan`, step 6) and give a fresh agent the reworked plan, without the earlier reports. Say whether
+  it builds on the branch or starts again from the base.
 - **Found during build**: problems outside the plan's requirements are reported, not built. Write
   them into the plan and bring them to the person in one batch.
 
