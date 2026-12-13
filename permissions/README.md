@@ -15,7 +15,7 @@ Apply in this order:
 | Service | The agent can | The agent cannot |
 | --- | --- | --- |
 | GitHub | Push its own branches, open pull requests, read CI | Push to `main`, create tags, change workflows, read production secrets |
-| Figma | Insert library components, edit working files | Change the design system |
+| Figma | View the product design files, insert library components, edit working files | Change the design system or the main mockups |
 | Error tracker | Read issues and events | Change, resolve or delete issues |
 | Jira | Create and edit tasks | Delete issues |
 | Notion | Read, comment (the project manager also writes) | See pages it is not connected to |

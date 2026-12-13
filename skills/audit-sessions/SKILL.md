@@ -7,6 +7,9 @@ Audit the sessions of: $ARGUMENTS (default: since the last audit)
 
 ## 1. Sample
 
+The period starts where the last audit ended: its report and its proposal pull requests state the
+period they covered. With no earlier audit, take the last two weeks.
+
 Pick about five sessions of the period at random, weighted by nothing. A random sample shows
 ordinary work; memory keeps only the loudest failures. The harness deletes old session logs after a
 while, so the audits must come often enough to cover the gap.
@@ -43,8 +46,9 @@ seen in two or more sessions becomes a proposal.
 
 One proposal, one change: a prompt, a skill, a tool description, a repository rule or a permission.
 Open it as a pull request to the repository that holds the file, or put it in the report when the
-change belongs somewhere you cannot write. Each states the cause, the sessions it was seen in (by
-session and place, never a quoted secret or personal data), the change, and what it should prevent.
+change belongs somewhere you cannot write. Each states the period of the audit, the cause, the
+sessions it was seen in (by session and place, never a quoted secret or personal data), the change,
+and what it should prevent.
 
 Examples:
 
@@ -55,5 +59,6 @@ Examples:
 
 ## 6. Report
 
-A short report: the sessions sampled, the corrections with their causes, the waste counts, the notes,
-and the links to the proposals. The user accepts or rejects each one; you never merge.
+A short report: the period covered, the sessions sampled, the corrections with their causes, the
+waste counts, the notes, and the links to the proposals. The user accepts or rejects each one; you
+never merge.

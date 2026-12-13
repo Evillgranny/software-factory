@@ -93,9 +93,9 @@ dangerous actions are closed in [permissions/](permissions/).
 
 | Agent | Does | Reads | Writes | Model |
 | --- | --- | --- | --- | --- |
-| [architect](agents/architect.md) | Plans, hands out work, accepts results, pushes and opens the pull request; the main session | Everything, through scouts | Plans, pull requests | opus |
+| [architect](agents/architect.md) | Plans, hands out work, accepts results, pushes and opens the pull request; the main session | Everything, through scouts | Plans, task comments, pull requests | opus |
 | [pm](agents/pm.md) | Scenarios, spec drafts and every task: design, backend, frontend, copy; unblocks them | Every repository, the design, the tracker | The tracker | opus |
-| [designer](agents/designer.md) | Screens from the design system | Its task, the design library | Its working design files | opus |
+| [designer](agents/designer.md) | Screens from the design system | Its task, the product design, the design library | Its working design files | opus |
 | [scout](agents/scout.md) | Finds code and facts, returns `path:line` | Code, history, logs | Nothing | sonnet |
 | [backend](agents/backend.md) | Server code and tests to an approved plan | Repository, the error tracker | The task branch | opus |
 | [frontend](agents/frontend.md) | UI code and tests to an approved plan, tried on localhost | Repository, the design | The task branch | opus |
@@ -110,8 +110,8 @@ person's time, which is dearer than the model. Searching, CI triage and log read
 procedures and run on a cheaper one. In another harness, read `opus` as its strongest model and
 `sonnet` as its mid tier.
 
-Only the architect pushes and opens pull requests. Engineers, the copywriter and the ci-fixer commit
-on the task branch; a person merges every pull request.
+Engineers, the copywriter and the ci-fixer commit on the task branch. The architect pushes task
+branches; the auditor opens its own proposal pull requests; a person merges every one.
 
 ## Skills
 
@@ -129,6 +129,28 @@ on the task branch; a person merges every pull request.
 
 The cycle for a task: plan → a person's yes → build → review → ship. Only a person merges, each pull
 request separately.
+
+## Run the auditor on a schedule
+
+The auditor reads the session logs Claude Code keeps on your machine, so it runs there; a cloud
+scheduled task works on a fresh clone and does not see them. Pick how often; the logs are deleted
+after a while (30 days by default), so run it more often than that.
+
+- **The Claude desktop app**: in the Code tab, open **Scheduled**, create a local task in the folder
+  of the repository that holds your prompts, and give it the instructions
+  `Use the software-factory:auditor agent to audit my sessions since the last audit.`
+- **cron** (or launchd, or Task Scheduler), for example every Monday at 9:00:
+
+  ```text
+  0 9 * * 1 cd ~/src/my-repo && claude -p --agent software-factory:auditor --permission-mode auto "Audit my sessions since the last audit. Earlier reports are in ~/.factory/audits.log." >> ~/.factory/audits.log 2>&1
+  ```
+
+  cron runs with a short `PATH`: write the full path that `which claude` prints. Nobody answers
+  permission prompts in such a run, so it needs a permission mode (here `auto`) or allow rules for
+  what the auditor does: reading the logs, pushing its own branches, opening pull requests.
+
+Each report and proposal pull request states the period it covered, and the next run starts where
+the last one ended. Keep the reports where the next run can read them, like the log above.
 
 ## What goes where
 

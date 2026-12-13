@@ -1,6 +1,6 @@
 ---
 name: ci-fix
-description: "Handle a CI failure, a merge conflict or a review comment on a pull request. Triage goes to ci-fixer; real fixes go to an engineer through build. Two automatic rounds per failure; then the architect changes the approach and carries on while the person gets the diagnosis."
+description: "Handle a CI failure, a merge conflict or a review comment on a pull request. Triage goes to ci-fixer; real fixes go to an engineer through build. Two automatic rounds per failure; then the architect changes the approach and carries on while the person gets the diagnosis. When the new approach also fails its two rounds, the work stops and waits for the person."
 ---
 
 Handle the event for: $ARGUMENTS
@@ -29,5 +29,8 @@ Stop patching the failure, and do not wait for the person either:
 - choose a different approach and give the engineer the reworked plan through `build`;
 - send the person the diagnosis: what failed, what was tried, and which approach replaces it.
 
-The work goes on. Never skip or weaken a check to get green, never push to a protected branch, and
-leave the merge to a person.
+The work goes on with the new approach, which gets its own two rounds. When it fails those too,
+stop: give the person the diagnosis of both approaches and wait for their decision.
+
+Never skip or weaken a check to get green, never push to a protected branch, and leave the merge to
+a person.

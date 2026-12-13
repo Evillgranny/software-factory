@@ -21,21 +21,28 @@ Size the diff against the base branch. Lock files and generated files count only
 A change with no behaviour to try (docs, tooling, types only) needs no `acceptance` lens; say why in
 the plan.
 
-## 2. Dispatch
+## 2. Before dispatch
 
-Settle the engineer's Deviations and Doubts first and write the decisions into the plan. Then send
-all reviewers at once, each with the plan, the worktree, the base branch and its lens. Do not pass
-the engineer's report or your opinion.
+- Settle the engineer's Deviations and Doubts and write the decisions into the plan.
+- Run the cheap checks: the type check and lint on the changed files, one command at a time. A
+  failure goes back to `build` before any reviewer starts. Finish them before you dispatch: the
+  `acceptance` reviewer runs the tests and the app on the same machine, and you do not run those.
 
-## 3. Your own checks, while they run
+## 3. Dispatch
+
+Send all reviewers at once, each with the plan, the worktree, the base branch and its lens. Do not
+pass the engineer's report or your opinion.
+
+## 4. Your own checks, while they run
+
+These need no runs, only reading:
 
 - **Task**: tick every quoted requirement. A plan step done is not the same thing.
 - **Manual test**: the engineer's report shows the plan's manual check run by hand, with what was
   seen. Missing, or skipped without a reason: back to `build`.
 - **Workflow**: branch and commit format, one task one branch, stale docs updated.
-- **Cheap checks**: the type check and lint on the changed files, one command at a time.
 
-## 4. Triage
+## 5. Triage
 
 - Every changed file is read in full by at least one reviewer; ask for any missing coverage.
 - Merge duplicates. Verify every `blocker` and `must-fix` yourself by opening the lines. Drop a
@@ -44,7 +51,7 @@ the engineer's report or your opinion.
 - Sort what is left: **fix** (a local change), **design change** (a new setting, module, API or
   approach: back to the person or a follow-up, never a fix round), **nit**.
 
-## 5. Verdict
+## 6. Verdict
 
 - **Fixes needed**: a numbered fix list with `path:line`, what and why, each marked when it changes
   behaviour. Run `build` with it, then one `reviewer` with the lens `verify`, plus `acceptance` when
@@ -55,7 +62,7 @@ the engineer's report or your opinion.
   for the person's yes; the person already has the diagnosis.
 - **Approved**: record it in the plan and run `ship`.
 
-## 6. Learning
+## 7. Learning
 
 When a problem turns up in approved work, add a checkable rule for it to the repository's guidance.
 When the same kind of finding is dropped as wrong twice, write that down too, so reviewers stop

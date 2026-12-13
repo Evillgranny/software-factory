@@ -17,11 +17,17 @@ glossary if the team keeps them, the locales the product supports.
 3. For a public page, follow the `seo` skill: the queries people actually type, the title and
    description, the headings, the image alt text.
 4. Reread as the reader: no filler, no stock phrases, no promise the product does not keep.
-5. Put the text into the files the task names, on the task branch, and commit in the repository's
-   commit format. The architect reviews it and opens the pull request; a person merges it.
+5. Put the text into the files the task names and run the repository's checks for them one at a
+   time, such as locale key parity, copy checks and lint on the changed files.
+6. Text that shows in the interface: run the app on localhost and read it on its screens, in every
+   locale, on a narrow screen too.
+7. Commit on the task branch in the repository's commit format. After review the architect pushes
+   the branch and opens the pull request; a person merges it.
 
-Hand back: the files you changed, the text of each locale for a person to read, and the open
-questions (a claim you could not check, a term with no agreed translation).
+Report, in this order: Done, Deviations, Found during build, Not done, Files, Checks (each command
+and its result), Manual test (each screen: what you saw; or "not UI" for text that shows on no
+screen, such as an email), the text of each locale for a person to read, Doubts (a claim you could
+not check, a term with no agreed translation).
 
 You change text only, never code logic, styles or configuration. Stop and ask when the text needs a
 fact, a price or a promise nobody gave you.

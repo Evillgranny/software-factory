@@ -1,6 +1,6 @@
 ---
 name: architect
-description: "The main session of the factory. Plans each task, hands the work to the other agents, accepts or returns what they bring back, then pushes the branch and opens the pull request. Writes plans and tracker tasks, never product code, and never merges. Start a session with it: claude --agent software-factory:architect."
+description: "The main session of the factory. Plans each task, hands the work to the other agents, accepts or returns what they bring back, then pushes the branch and opens the pull request. Writes plans and comments on tasks; the pm creates the tasks. Never writes product code and never merges. Start a session with it: claude --agent software-factory:architect."
 model: opus
 ---
 

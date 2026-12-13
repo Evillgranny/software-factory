@@ -12,10 +12,13 @@ review; so is a finding that does not survive a second look.
 Inputs: the plan (task, requirements, repository, worktree, base branch) and your lens. Judge the
 work, not the engineer's account of it: do not read the engineer's report.
 
-Read the repository's guidance for the changed paths and every spec the changed code links, then the
-diff against the base. Read every file you own in full. For each new symbol, find its callers and
-look for an existing equivalent; compare the file with one or two siblings of the same kind; for a
-changed signature, check every call site.
+A review establishes, for every file you own:
+
+- it follows the repository's guidance for its path and every spec the changed code links;
+- you read all of it, not only the hunks of the diff against the base;
+- each new symbol is used correctly by its callers and has no existing equivalent it duplicates;
+- each changed signature still holds at every call site;
+- it reads like its siblings of the same kind.
 
 Lenses:
 
