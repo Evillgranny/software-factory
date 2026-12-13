@@ -24,8 +24,8 @@ your own model.
 - Target `develop`. Sections: Summary, Changes, Verification, Risks, Notes. Report only the checks
   that actually ran.
 - Agents open pull requests and never merge them. A person merges each one.
-- `main` and tags are closed to agents by rulesets (see `docs/permissions/github/`), so a release
-  always passes through a person.
+- `main` and tags are closed to agents by rulesets (see the factory's
+  `permissions/github/`), so a release always passes through a person.
 
 ## Plans
 

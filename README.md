@@ -5,21 +5,75 @@ carries it to a pull request while a person makes the decisions. This is the kit
 article [You're right, I shouldn't have deleted your database](https://sugarmosh.com/blog/ai-agent-permissions)
 ([in Russian](https://sugarmosh.com/ru/blog/ai-agent-permissions)).
 
-The files work out of the box in Claude Code. The prompts are plain Markdown, so the same roles and
+It installs as a Claude Code plugin. The prompts are plain Markdown, so the same roles and
 procedures fit any harness (see [Other harnesses](#other-harnesses)).
 
 Русская версия: [README.ru.md](README.ru.md).
 
+## Install in Claude Code
+
+From the shell:
+
+```sh
+claude plugin marketplace add Evillgranny/software-factory
+claude plugin install software-factory@sugarmosh
+```
+
+Or inside a session:
+
+```text
+/plugin marketplace add Evillgranny/software-factory
+/plugin install software-factory@sugarmosh
+```
+
+Claude Code v2.1.292 and later also take one command, `claude plugin install software-factory
+--marketplace Evillgranny/software-factory`, and v2.1.275 and later the same inside a session with
+`/plugin install`.
+
+For a team, commit the `extraKnownMarketplaces` and `enabledPlugins` keys from
+[.claude/settings.example.json](.claude/settings.example.json) to the project's
+`.claude/settings.json`: whoever opens the project and trusts the folder is offered the plugin.
+
+After install, everything carries the plugin's name:
+
+- agents are `software-factory:architect`, `software-factory:scout` and so on;
+- skills are `/software-factory:plan`, `/software-factory:build` and so on.
+
+Start the main session as the architect:
+
+```sh
+claude --agent software-factory:architect
+```
+
+### What the plugin does not set
+
+A plugin cannot change permissions, so these stay with you:
+
+1. **Claude Code permissions and sandbox.** Copy
+   [.claude/settings.example.json](.claude/settings.example.json) into the project's
+   `.claude/settings.json` and narrow it to your commands. It asks before
+   pushes, denies merges, tags and reading secrets, and sandboxes Bash.
+2. **The services.** Apply [permissions/](permissions/) in your code host, task tracker, design tool
+   and error tracker, starting with [the machine](permissions/machine.md). The agents' own accounts
+   and tokens are what really limits them.
+3. **The repository's guidance.** [AGENTS.md](AGENTS.md) and [docs/agents/](docs/agents/) are
+   templates: describe your repository in them. Plans live outside the repository, in
+   `~/.factory/plans/<repository>/` by default; the settings example lets the architect write there.
+4. **The services' connections.** Agents that work with your task tracker, design tool, error
+   tracker or browser use the MCP servers you connected to Claude Code. Their files do not pin
+   server names; they inherit your connected servers, minus the tools the role must not have, and
+   the service permissions decide what they may write.
+
 ## Give it to your agent
 
-The fastest way in: open your project with your coding agent and tell it
+To set the factory up for a project, open it with your coding agent and tell it
 
 > Read https://github.com/Evillgranny/software-factory, starting with BOOTSTRAP.md, and set the
 > software factory up for this project.
 
-[BOOTSTRAP.md](BOOTSTRAP.md) makes the agent ask which services you use, adapt the roles and rules
-to your repository, install the files, and print a checklist of the permissions for you to apply.
-The agent never changes permissions in your services itself: that is the part a person owns.
+[BOOTSTRAP.md](BOOTSTRAP.md) makes the agent ask which services you use, write the repository's
+guidance from what it finds, and print a checklist of the permissions for you to apply. The agent
+never changes permissions in your services itself: that is the part a person owns.
 
 ## Three layers
 
@@ -27,8 +81,8 @@ The factory has three layers that change at different speeds.
 
 | Layer | What it is | Who changes it | How often |
 | --- | --- | --- | --- |
-| Permissions | What each agent can reach in GitHub, Figma, Sentry, Jira or Notion, and on the machine | A person, in the services | Rarely |
-| Prompts, skills, tools | How each agent does its work | The auditor agent, through pull requests a person merges | Often |
+| Permissions | What each agent can reach in the code host, the task tracker, the design tool, the error tracker, and on the machine | A person, in the services | Rarely |
+| Prompts, skills, tools | How each agent does its work | People, with proposals from the auditor | Often |
 | Tests and specs | What the product must do | People and agents, checked by CI | With the product |
 
 Safety rests on the first layer. A rule in a prompt is a request; a permission in a service is a
@@ -37,37 +91,41 @@ dangerous actions are closed in [permissions/](permissions/).
 
 ## Roles
 
-| Agent | Does | Reads | Writes | Model tier |
+| Agent | Does | Reads | Writes | Model |
 | --- | --- | --- | --- | --- |
-| [orchestrator](agents/orchestrator.md) | Plans, hands out work, accepts results; the main session | Everything, through scouts | Plans | Strong |
-| [analyst](agents/analyst.md) | Scenarios and acceptance criteria from what the code already has | Code, tasks | Tasks, specs (draft) | Strong |
-| [pm](agents/pm.md) | Builds tasks, links them, unblocks them | Tasks, Figma, code | Tasks | Mid |
-| [designer](agents/designer.md) | Screens from the design system | Tasks, the design library | Figma working files | Strong |
-| [scout](agents/scout.md) | Finds code and facts, returns `path:line` | Code, code index, logs | Nothing | Cheap |
-| [backend](agents/backend.md) | Server code and tests to an approved plan | Repository, Sentry | Its own branch | Strong |
-| [frontend](agents/frontend.md) | UI code and tests to an approved plan | Repository, Figma | Its own branch | Strong |
-| [reviewer](agents/reviewer.md) | Reviews a diff with a fresh context | Repository | Nothing | Strong |
-| [qa](agents/qa.md) | Checks the feature on staging, spec coverage | Staging, tests, specs | Reports | Mid |
-| [seo](agents/seo.md) | Metadata and markup of public pages | Repository, staging | Reports | Mid |
-| [worker](agents/worker.md) | Mechanical jobs: translations, bulk edits | The named files | The named files | Mid |
-| [ci-fixer](agents/ci-fixer.md) | Triages failing CI, fixes mechanical breakage | CI logs, repository | Its own branch | Mid |
-| [auditor](agents/auditor.md) | Reads a sample of session logs, proposes changes | Session logs, the installed prompts | Pull requests to the prompts | Strong |
+| [architect](agents/architect.md) | Plans, hands out work, accepts results, pushes and opens the pull request; the main session | Everything, through scouts | Plans, pull requests | opus |
+| [pm](agents/pm.md) | Scenarios, spec drafts and every task: design, backend, frontend, copy; unblocks them | Every repository, the design, the tracker | The tracker | opus |
+| [designer](agents/designer.md) | Screens from the design system | Its task, the design library | Its working design files | opus |
+| [scout](agents/scout.md) | Finds code and facts, returns `path:line` | Code, history, logs | Nothing | sonnet |
+| [backend](agents/backend.md) | Server code and tests to an approved plan | Repository, the error tracker | The task branch | opus |
+| [frontend](agents/frontend.md) | UI code and tests to an approved plan, tried on localhost | Repository, the design | The task branch | opus |
+| [reviewer](agents/reviewer.md) | Reviews the diff with a fresh context; checks spec coverage and tries the feature by hand | Repository, the running app | Nothing | opus |
+| [copywriter](agents/copywriter.md) | The text people read, in every locale, with the `seo` skill for public pages | Repository, the design | Text on the task branch | opus |
+| [ci-fixer](agents/ci-fixer.md) | Triages a red pull request, fixes mechanical breakage | CI logs, repository | The task branch | sonnet |
+| [auditor](agents/auditor.md) | On your schedule, learns from a sample of your sessions | Session logs, the prompts | Proposals: pull requests or a report | sonnet |
 
-Model tiers map to whatever your harness offers. In the Claude Code files: strong is `opus`, mid
-is `sonnet`, cheap is `haiku`.
+The roles that decide or produce what people read and run (architect, pm, reviewer, the engineers,
+the designer, the copywriter) use the strongest model: a weak result there costs a review round or a
+person's time, which is dearer than the model. Searching, CI triage and log reading follow clear
+procedures and run on a cheaper one. In another harness, read `opus` as its strongest model and
+`sonnet` as its mid tier.
+
+Only the architect pushes and opens pull requests. Engineers, the copywriter and the ci-fixer commit
+on the task branch; a person merges every pull request.
 
 ## Skills
 
 | Skill | When |
 | --- | --- |
 | [plan](skills/plan/SKILL.md) | A task arrives; write a plan and wait for a person's yes |
-| [build](skills/build/SKILL.md) | The plan is approved; an engineer implements it |
-| [review](skills/review/SKILL.md) | The engineer reports done; fresh reviewers check the diff |
+| [build](skills/build/SKILL.md) | The plan is approved; an engineer or the copywriter implements it |
+| [review](skills/review/SKILL.md) | The work is done; fresh reviewers check the diff, the tests and the behaviour |
 | [ship](skills/ship/SKILL.md) | The review approves; push and open the pull request |
-| [ci-fix](skills/ci-fix/SKILL.md) | CI fails on a pull request |
-| [task-chain](skills/task-chain/SKILL.md) | A feature goes analyst → designer → project manager before code |
-| [triage-sentry](skills/triage-sentry/SKILL.md) | A Sentry alert arrives; reproduce, fix, open a pull request |
-| [audit-sessions](skills/audit-sessions/SKILL.md) | Weekly: learn from a sample of session logs |
+| [ci-fix](skills/ci-fix/SKILL.md) | CI fails, the branch conflicts, or someone comments on the pull request |
+| [tasks](skills/tasks/SKILL.md) | A feature needs scenarios and design before code |
+| [triage-errors](skills/triage-errors/SKILL.md) | An error-tracker alert arrives; reproduce, fix, open a pull request |
+| [audit-sessions](skills/audit-sessions/SKILL.md) | On your schedule: learn from a sample of session logs |
+| [seo](skills/seo/SKILL.md) | A public page needs its search fields and a check |
 
 The cycle for a task: plan → a person's yes → build → review → ship. Only a person merges, each pull
 request separately.
@@ -75,49 +133,22 @@ request separately.
 ## What goes where
 
 ```text
-AGENTS.md                  where to look: which rules live where (template)
-docs/agents/*.md           repository rules by topic (examples)
-docs/specs/*.md            behaviour specs, linked from the code (example, stays in the kit)
-examples/                  code that links its spec (stays in the kit)
+.claude-plugin/            the plugin and its marketplace
 agents/                    role prompts
 skills/                    procedures
 permissions/               what to set in each service, for a person to apply
-                           (installed as docs/permissions/)
 .claude/settings.example.json
-                           Claude Code permissions and sandbox
-scripts/install-claude-code.sh
-                           copies the kit into a project
+                           Claude Code permissions, sandbox and the plugin for a team
+AGENTS.md                  where to look: which rules live where (template)
+docs/agents/*.md           repository rules by topic (templates)
+docs/specs/*.md            a behaviour spec, linked from the code (example)
+examples/                  code that links its spec (example)
 ```
-
-## Install in Claude Code by hand
-
-```sh
-git clone https://github.com/Evillgranny/software-factory
-software-factory/scripts/install-claude-code.sh /path/to/your/project
-```
-
-The script copies `agents/` to `.claude/agents/`, `skills/` to `.claude/skills/`, `permissions/`
-to `docs/permissions/`, and the `AGENTS.md`, `docs/agents/` and settings templates into the project
-where those files do not exist yet. It never overwrites a file. The example spec and code stay in
-the kit. Then:
-
-1. Edit `AGENTS.md` and `docs/agents/` to describe your repository.
-2. Review `.claude/settings.json` (copied from the example) and narrow the allowed commands.
-3. Apply `docs/permissions/` (this kit's [permissions/](permissions/)) in your services; start
-   with [the machine](permissions/machine.md) and [GitHub](permissions/github/app-permissions.md).
-4. Match the MCP tool names in each agent's `tools` line (`mcp__figma__*`, `mcp__jira__*`,
-   `mcp__sentry__*`, `mcp__playwright__*`, `mcp__codegraph__*`) to the names of the MCP servers you
-   configured, and remove the ones you do not use.
-5. Start the main session as the orchestrator: `claude --agent orchestrator`.
-
-Plans live outside the repository, in `~/.factory/plans/<repository>/` by default; set
-`FACTORY_PLANS` to change it, and change `permissions.additionalDirectories` in
-`.claude/settings.json` with it, so that the orchestrator may write there.
 
 ## Specs linked from code
 
-A spec sits next to the code in `docs/specs/`, and the code links to it with a path from the
-repository root. Simplified from [examples/reschedule.ts](examples/reschedule.ts):
+A spec sits next to the code, and the code links to it with a path from the repository root.
+Simplified from [examples/reschedule.ts](examples/reschedule.ts):
 
 ```ts
 /**
@@ -129,7 +160,7 @@ export async function rescheduleBooking(store, bookingId, slotId, now) { … }
 
 See [docs/specs/example-reschedule.md](docs/specs/example-reschedule.md) and
 [examples/reschedule.ts](examples/reschedule.ts). An agent that opens the function reads the spec
-before changing the code; QA checks that every scenario of the spec has a test.
+before changing the code; the reviewer checks that every scenario of the spec has a test.
 
 ## Other harnesses
 
@@ -142,8 +173,8 @@ The roles and skills are Markdown with a small front matter; only the location c
 - **Anything else**: give the agent `AGENTS.md`, the role prompt of the agent you start, and the
   skill for the step it runs.
 
-Whatever the harness, write each agent's tool list out: an agent without one usually gets every
-tool of the main session.
+Whatever the harness, check which tools each role gets: an agent without a tool list usually gets
+every tool of the main session, so take away what the role must not have.
 
 ## License
 

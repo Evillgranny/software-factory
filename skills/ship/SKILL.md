@@ -1,17 +1,25 @@
 ---
 name: ship
-description: Bring the task branch up to date with its base, push, open or update the pull request, and hand it to the CI watch. Runs at the end of an approved review. Never merges.
+description: "Bring the task branch up to date with its base, push it, open or update the pull request, and watch its checks. The architect runs it at the end of an approved review. A person merges."
 ---
 
-Ship the work for the plan at: $ARGUMENTS
+Ship the work for the plan: $ARGUMENTS
 
-1. In the worktree: `git status` is clean; `git fetch origin`.
-2. Bring in the fresh base the way `docs/agents/repository-workflow.md` says (merge or rebase). Re-run the type check once if code moved.
-3. Look for an open pull request of this branch (`gh pr list --head <branch> --state open`). If one exists, update it; open a new one only when none exists.
-4. Push the task branch. `--force-with-lease` only after a rebase of a published branch; never plain `--force`. You cannot push to protected branches or tags, and you do not try.
-5. Open or edit the pull request against the base branch: the title in the repository's commit format, a body with Summary, Changes, Verification (only checks that actually ran), Risks, Notes.
-6. Write the pull request URL into the plan.
-7. Hand it to a watch: `gh pr checks <pr> --watch --fail-fast` as a background command. On a failure run `ci-fix`. Never poll in a loop.
-8. Comment on the task in the tracker for the people who check it: the link, what changed as behaviour per screen, what to check and the expected result, what was verified and what was not.
+You are the architect: the engineers committed, the review approved, and pushing is yours.
 
-Never merge, never enable auto-merge. A person merges each pull request.
+1. The worktree is clean and the base is fetched.
+2. Bring in the fresh base the way the repository's workflow says (merge or rebase). Run the type
+   check again if code moved.
+3. Push the task branch. Force only with a lease, and only after rebasing a branch already
+   published. The code host refuses protected branches and tags; do not try them.
+4. If the branch already has an open pull request, update it; otherwise open one against the base.
+   The title follows the repository's commit format; the body has Summary, Changes, Verification
+   (only the checks that actually ran), Risks, Notes. For an error fix, the body carries the error
+   tracker's resolve line from the commit.
+5. Write the pull request link into the plan.
+6. Watch the checks in the background, without polling in a loop. On a failure, a conflict or a
+   comment, run `ci-fix`.
+7. Comment on the task in the tracker for the people who check it: the link, what changed per
+   screen, what to check and the expected result, what was verified and what was not.
+
+A person merges each pull request. Never merge and never turn on auto-merge yourself.

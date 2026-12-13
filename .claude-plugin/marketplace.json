@@ -1,0 +1,15 @@
+{
+  "name": "sugarmosh",
+  "owner": {
+    "name": "sugarmosh",
+    "url": "https://sugarmosh.com"
+  },
+  "description": "Plugins from sugarmosh.",
+  "plugins": [
+    {
+      "name": "software-factory",
+      "source": "./",
+      "description": "Agents and skills that carry a task from plan to pull request while a person makes the decisions."
+    }
+  ]
+}

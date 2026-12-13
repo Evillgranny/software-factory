@@ -1,6 +1,6 @@
 /**
  * Example of code that links its spec. An agent that opens this function sees the link and reads
- * the spec before changing the code; the reviewer and QA check the change against the same spec.
+ * the spec before changing the code; the reviewer checks the change against the same spec.
  */
 
 /** The shortest time before a booking at which a client can still move it. */
