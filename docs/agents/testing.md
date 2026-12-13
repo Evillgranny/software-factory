@@ -14,8 +14,8 @@ Run one file at a time locally. CI runs everything.
 
 ## When to write a test
 
-- Every scenario in `docs/specs/` has a test, and the test names the scenario. QA checks this
-  before accepting a feature.
+- Every scenario in `docs/specs/` has a test, and the test names the scenario. The reviewer
+  checks this before accepting a feature.
 - A bug fix gets a test that fails without the fix. Show both runs in the report.
 - Before adding a test, state the rule it protects and the wrong result a regression would cause.
 
