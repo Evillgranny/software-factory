@@ -1,6 +1,6 @@
 {
   "name": "software-factory",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Agents and skills that carry a task from plan to pull request while a person makes the decisions: architect, pm, designer, scout, backend, frontend, reviewer, copywriter, ci-fixer and auditor.",
   "author": {
     "name": "sugarmosh",
