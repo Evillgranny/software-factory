@@ -111,7 +111,8 @@ procedures and run on a cheaper one. In another harness, read `opus` as its stro
 `sonnet` as its mid tier.
 
 Engineers, the copywriter and the ci-fixer commit on the task branch. The architect pushes task
-branches; the auditor opens its own proposal pull requests; a person merges every one.
+branches; the auditor opens its own proposal pull requests (a scheduled run leaves them on local
+branches, see below); a person merges every one.
 
 ## Skills
 
@@ -145,12 +146,17 @@ after a while (30 days by default), so run it more often than that.
   0 9 * * 1 cd ~/src/my-repo && claude -p --agent software-factory:auditor --permission-mode auto "Audit my sessions since the last audit. Earlier reports are in ~/.factory/audits.log." >> ~/.factory/audits.log 2>&1
   ```
 
-  cron runs with a short `PATH`: write the full path that `which claude` prints. Nobody answers
-  permission prompts in such a run, so it needs a permission mode (here `auto`) or allow rules for
-  what the auditor does: reading the logs, pushing its own branches, opening pull requests.
+  cron runs with a short `PATH`: write the full path that `which claude` prints.
 
-Each report and proposal pull request states the period it covered, and the next run starts where
-the last one ended. Keep the reports where the next run can read them, like the log above.
+Nobody answers permission prompts in a scheduled run, and a prompt nobody answers is a refusal.
+Allow what the auditor needs there (reading the session logs, committing) in your settings. The
+kit's settings ask before `git push` and `gh pr create`, and `auto` mode still asks there. So a
+scheduled run writes its report and commits each proposal to a local branch, and stops there. A
+person, or the next interactive session, pushes those branches and opens the pull requests. Run the
+auditor interactively and it opens them itself.
+
+Each report and proposal states the period it covered, and the next run starts where the last one
+ended. Keep the reports where the next run can read them, like the log above.
 
 ## What goes where
 

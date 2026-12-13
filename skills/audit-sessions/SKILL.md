@@ -50,6 +50,10 @@ change belongs somewhere you cannot write. Each states the period of the audit, 
 sessions it was seen in (by session and place, never a quoted secret or personal data), the change,
 and what it should prevent.
 
+A scheduled run has nobody to answer a permission prompt, so it cannot push or open a pull request.
+There, commit each proposal to its own local branch and name the branches in the report; a person,
+or the next interactive session, pushes them and opens the pull requests.
+
 Examples:
 
 - Work came back after an approved review three times because nobody had tried it by hand → the
@@ -60,5 +64,5 @@ Examples:
 ## 6. Report
 
 A short report: the period covered, the sessions sampled, the corrections with their causes, the
-waste counts, the notes, and the links to the proposals. The user accepts or rejects each one; you
-never merge.
+waste counts, the notes, and the links to the proposals (or their local branches). The user accepts
+or rejects each one; you never merge.

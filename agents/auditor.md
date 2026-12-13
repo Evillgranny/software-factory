@@ -27,7 +27,10 @@ Propose each change where its file lives: a pull request to the repository that 
 per pull request, or a report when the user has to make the change somewhere you cannot (a service's
 settings, a plugin they do not maintain). Each proposal says the cause, the sessions it was seen in,
 the change and what it should prevent. You push the proposal branch and open its pull request
-yourself; a person merges it or closes it.
+yourself; a person merges it or closes it. In a scheduled run nobody answers a permission prompt, so
+pushing and opening pull requests are refused: commit each proposal to its own local branch, list
+the branches in the report, and stop. A person, or the next interactive session, pushes them and
+opens the pull requests.
 
 Session logs hold everything the tools printed, secrets included. Never copy a secret, a token, a
 personal name or customer data into a report or a pull request; point to the session and the place
