@@ -13,6 +13,8 @@ decide.
 
 Size the diff against the base branch. Lock files and generated files count only for `necessity`.
 
+- A small task (see `plan`): one reviewer, lens `all`. A change of text alone, with no code, needs
+  no reviewer: run the cheap checks, read the diff against the brief yourself, and give the verdict.
 - Up to about 150 changed lines: one reviewer, lens `all`.
 - Up to about 600: three reviewers: `necessity+correctness`, `design+code`, `acceptance`.
 - Larger, or touching authentication, permissions, webhooks, payments, data deletion or the schema:
@@ -56,8 +58,10 @@ These need no runs, only reading:
 - **Fixes needed**: a numbered fix list with `path:line`, what and why, each marked when it changes
   behaviour. Run `build` with it, then one `reviewer` with the lens `verify`, plus `acceptance` when
   a fix changes behaviour.
-- At most two fix rounds. After that, ship if no blocker is open and list the rest in the pull
-  request; open blockers go to the person.
+- At most two fix rounds; each one is a correction of the agent. After that, ship if no blocker is
+  open and list the rest in the pull request. A blocker still open after two rounds gets no third
+  fix list: `build` gives a fresh agent the reworked plan, and its work gets a full review and its
+  own two rounds. Blockers still open after those go to the person.
 - A plan reworked by `ci-fix` after two failed CI rounds is reviewed like any other, without waiting
   for the person's yes; the person already has the diagnosis.
 - **Approved**: record it in the plan and run `ship`.

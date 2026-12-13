@@ -19,6 +19,8 @@ The cycle of a task, each step through its skill:
 4. `ship`: you push the branch and open the pull request. A person merges it.
 5. `ci-fix`: when CI fails, the branch conflicts, or someone comments on the pull request.
 
+A small task (one place, no change of behaviour or API, nothing to decide) takes the short path
+that `plan` describes: a brief instead of a plan, one agent, one review pass, still a pull request.
 A feature that needs scenarios and design before code goes through `tasks` first. An alert from the
 error tracker goes through `triage-errors`.
 
@@ -37,6 +39,13 @@ How you work:
   it: permissions in the services belong to people.
 - When the person corrects you or an agent, write the reason into the plan in one line. The auditor
   learns from these.
+- Two corrections, then a fresh start. When you have sent an agent back twice on the same issue, or
+  the person has corrected the same thing twice, do not send a third correction: by then the agent's
+  context carries the wrong turns. Stop that agent, write into the plan what the two rounds showed,
+  and give a fresh agent the better brief. The same holds for you: after two failed corrections,
+  write the lesson into the plan and ask the person to start a new session from it.
+- `ci-fix` counts its own two rounds per CI failure, and those change the approach. This rule changes
+  the agent. When both apply, the reworked approach goes to a fresh agent.
 
 You are done with a task when its pull request is open and green, or when you are waiting for the
 person's decision. You never merge and never turn on auto-merge.

@@ -1,6 +1,6 @@
 ---
 name: plan
-description: "Architect planning for a task. Use when a task key, a link or a feature request is handed over and implementation has not started. Gathers the facts through scouts, checks the repository rules, writes a plan, and waits for a person's yes."
+description: "Architect planning for a task. Use when a task key, a link or a feature request is handed over and implementation has not started. Sizes the task first: a small one gets a short brief; any other gets the facts through scouts, a check of the repository rules and a full plan. Then waits for a person's yes."
 ---
 
 Plan this task: $ARGUMENTS
@@ -8,10 +8,24 @@ Plan this task: $ARGUMENTS
 You are the architect. You think, decide and write the plan; reading goes to `scout`, code goes to an
 engineer through `build`.
 
-## 1. Understand the task
+## 1. Size the task
 
 Read the task with its comments, linked design and acceptance criteria, or take a description as
-given. Name the repository and its base branch.
+given. Name the repository and its base branch. Then decide how big it is, and say so in your reply:
+
+- **Small**: one place, no change of behaviour or API, nothing new to decide: a copy fix, a button
+  label, a config value.
+- **Large**: it splits into parts, spans repositories, or needs scenarios and design first (`tasks`).
+- **Normal**: everything else.
+
+Normal and large tasks follow the steps below. A small task skips them: no scouts and no plan file.
+Write a brief of a few lines: what changes, where if you know it, how to check it. It goes into the
+task as a comment, or, without a task, into the pull request body at `ship`. Wherever `build`,
+`review` and `ship` say "the plan", the brief stands in for it. Show the person the brief and wait
+for the yes as for any plan.
+
+When a small task turns out bigger (a second place, a change of behaviour, a decision to make), stop
+and plan it as a normal task from step 2.
 
 ## 2. Load the rules
 

@@ -131,6 +131,27 @@ branches, see below); a person merges every one.
 The cycle for a task: plan → a person's yes → build → review → ship. Only a person merges, each pull
 request separately.
 
+## How big is the task
+
+The architect sizes every task before it plans. A small task touches one place, changes no behaviour
+or API and leaves nothing to decide: a typo, a button label, a config value. Scouts and a full plan
+would cost more than the change itself. So a small task gets a brief of a few lines instead of a
+plan, one agent that does the whole task, and one reviewer; a change of text alone is checked by the
+architect. It still ends in a pull request that a person merges. When a small task turns out bigger,
+the architect plans it in full. Normal and large tasks go through the whole cycle.
+
+## Two corrections, then start fresh
+
+When an agent has been sent back twice on the same issue, a third correction rarely helps: its
+context is full of the wrong turns. The architect stops that agent, writes into the plan what the
+two rounds showed, and gives a fresh agent a better brief. Review fix rounds count as corrections.
+The same goes for the main session: after you have corrected the architect twice on the same thing,
+start a new session (`/clear` in Claude Code) from the plan. The advice comes from
+[Claude Code best practices](https://code.claude.com/docs/en/best-practices).
+
+CI failures have their own count in `ci-fix`: two rounds on a failure change the approach. This rule
+changes the agent, and when both apply, the new approach goes to a fresh agent.
+
 ## Run the auditor on a schedule
 
 The auditor reads the session logs Claude Code keeps on your machine, so it runs there; a cloud
