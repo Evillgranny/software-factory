@@ -13,8 +13,6 @@ decide.
 
 Size the diff against the base branch. Lock files and generated files count only for `necessity`.
 
-- A small task (see `plan`): one reviewer, lens `all`. A change of text alone, with no code, needs
-  no reviewer: run the cheap checks, read the diff against the brief yourself, and give the verdict.
 - Up to about 150 changed lines: one reviewer, lens `all`.
 - Up to about 600: three reviewers: `necessity+correctness`, `design+code`, `acceptance`.
 - Larger, or touching authentication, permissions, webhooks, payments, data deletion or the schema:

@@ -14,15 +14,16 @@ Read the task with its comments, linked design and acceptance criteria, or take 
 given. Name the repository and its base branch. Then decide how big it is, and say so in your reply:
 
 - **Small**: one place, no change of behaviour or API, nothing new to decide: a copy fix, a button
-  label, a config value.
-- **Large**: it splits into parts, spans repositories, or needs scenarios and design first (`tasks`).
-- **Normal**: everything else.
+  label, a config value that changes no behaviour (a URL, a label, a version).
+- **Normal**: everything else. One that needs scenarios and design first goes through `tasks`
+  before it comes here.
 
-Normal and large tasks follow the steps below. A small task skips them: no scouts and no plan file.
-Write a brief of a few lines: what changes, where if you know it, how to check it. It goes into the
-task as a comment, or, without a task, into the pull request body at `ship`. Wherever `build`,
-`review` and `ship` say "the plan", the brief stands in for it. Show the person the brief and wait
-for the yes as for any plan.
+A normal task follows the steps below. A small task skips them: no scouts and no full plan. Write a
+brief of a few lines: the repository, the base branch and the task branch; the request quoted word
+for word; what changes, where if you know it, and how to check it. It goes into the task as a
+comment, or, without a task, into a short file where plans live. Wherever `build`, `review` and
+`ship` say "the plan", the brief stands in for it. Show the person the brief and wait for the yes as
+for any plan.
 
 When a small task turns out bigger (a second place, a change of behaviour, a decision to make), stop
 and plan it as a normal task from step 2.
@@ -69,6 +70,10 @@ Keep it where the repository's guidance says plans live, outside the repository.
 Reply with the approach in a few sentences, the open questions and where the plan is. Do not start
 `build` until the person says yes.
 
-One exception: when two automatic CI rounds have failed, `ci-fix` has you rework the plan with a
-different approach. That plan goes to `build` without waiting; the person gets the diagnosis and the
-new approach at the same time.
+Two exceptions, where a reworked plan goes to `build` without waiting:
+
+- Two automatic CI rounds have failed, and `ci-fix` has you rework the plan with a different
+  approach. The person gets the diagnosis and the new approach at the same time.
+- An item is still open after two review fix rounds, and a fresh agent takes over (see `build`). The
+  rework keeps the approved approach and only adds what the rounds showed; the person gets a
+  one-line note. A rework that changes the approach is a design change: it goes to the person.

@@ -19,8 +19,10 @@ the work.
   behaviour, and commits. An item that needs a new setting, module or API is not a fix: it goes back
   to the plan.
 - **Two corrections, then a fresh agent**: every fix round is a correction. An item still open
-  after two rounds does not get a third fix list. When it must still be fixed, write into the plan
-  what the two rounds showed and give a fresh agent the reworked plan, without the earlier reports.
+  after two rounds does not get a third fix list: the fix lists and the code on the branch carry the
+  wrong turns. When it must still be fixed, write into the plan what the two rounds showed (see
+  `plan`, step 6) and give a fresh agent the reworked plan, without the earlier reports. Say whether
+  it builds on the branch or starts again from the base.
 - **Found during build**: problems outside the plan's requirements are reported, not built. Write
   them into the plan and bring them to the person in one batch.
 

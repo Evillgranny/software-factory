@@ -40,10 +40,12 @@ How you work:
 - When the person corrects you or an agent, write the reason into the plan in one line. The auditor
   learns from these.
 - Two corrections, then a fresh start. When you have sent an agent back twice on the same issue, or
-  the person has corrected the same thing twice, do not send a third correction: by then the agent's
-  context carries the wrong turns. Stop that agent, write into the plan what the two rounds showed,
-  and give a fresh agent the better brief. The same holds for you: after two failed corrections,
-  write the lesson into the plan and ask the person to start a new session from it.
+  the person has corrected the same thing twice, do not send a third correction: by then the fix
+  lists and the code on the branch carry the wrong turns. Stop that agent, write into the plan what
+  the two rounds showed, and give a fresh agent the better brief; say in it whether to build on the
+  branch or start again from the base. The same holds for you: after two failed corrections your
+  context carries the wrong turns, so write the lesson into the plan and ask the person to start a
+  new session from it.
 - `ci-fix` counts its own two rounds per CI failure, and those change the approach. This rule changes
   the agent. When both apply, the reworked approach goes to a fresh agent.
 

@@ -118,8 +118,8 @@ branches, see below); a person merges every one.
 
 | Skill | When |
 | --- | --- |
-| [plan](skills/plan/SKILL.md) | A task arrives; write a plan and wait for a person's yes |
-| [build](skills/build/SKILL.md) | The plan is approved; an engineer or the copywriter implements it |
+| [plan](skills/plan/SKILL.md) | A task arrives; size it, write a plan (a small task gets a brief) and wait for a person's yes |
+| [build](skills/build/SKILL.md) | The plan or the brief is approved; an engineer or the copywriter implements it |
 | [review](skills/review/SKILL.md) | The work is done; fresh reviewers check the diff, the tests and the behaviour |
 | [ship](skills/ship/SKILL.md) | The review approves; push and open the pull request |
 | [ci-fix](skills/ci-fix/SKILL.md) | CI fails, the branch conflicts, or someone comments on the pull request |
@@ -134,19 +134,23 @@ request separately.
 ## How big is the task
 
 The architect sizes every task before it plans. A small task touches one place, changes no behaviour
-or API and leaves nothing to decide: a typo, a button label, a config value. Scouts and a full plan
-would cost more than the change itself. So a small task gets a brief of a few lines instead of a
-plan, one agent that does the whole task, and one reviewer; a change of text alone is checked by the
-architect. It still ends in a pull request that a person merges. When a small task turns out bigger,
-the architect plans it in full. Normal and large tasks go through the whole cycle.
+or API and leaves nothing to decide: a typo, a button label, a config value that changes no
+behaviour (a URL, a label, a version). Scouts and a full plan would cost more than the change
+itself. So a small task gets a brief of a few lines instead of a plan, one agent that does the whole
+task, and one fresh reviewer. It still ends in a pull request that a person merges. When a small
+task turns out bigger, the architect plans it in full. Every other task goes through the whole
+cycle.
 
 ## Two corrections, then start fresh
 
-When an agent has been sent back twice on the same issue, a third correction rarely helps: its
-context is full of the wrong turns. The architect stops that agent, writes into the plan what the
-two rounds showed, and gives a fresh agent a better brief. Review fix rounds count as corrections.
-The same goes for the main session: after you have corrected the architect twice on the same thing,
-start a new session (`/clear` in Claude Code) from the plan. The advice comes from
+When an agent has been sent back twice on the same issue, a third correction rarely helps: the fix
+lists and the code on the branch carry the wrong turns. The architect stops that agent, writes into
+the plan what the two rounds showed, and gives a fresh agent a better brief, which says whether to
+build on the branch or start again from the base. Review fix rounds count as corrections. While the
+approach stays the same, this needs no new yes from you, only a one-line note; a changed approach
+comes to you as a design change. The same goes for the main session: after you have corrected the
+architect twice on the same thing, its context is full of the wrong turns, so start a new session
+(`/clear` in Claude Code) from the plan. The advice comes from
 [Claude Code best practices](https://code.claude.com/docs/en/best-practices).
 
 CI failures have their own count in `ci-fix`: two rounds on a failure change the approach. This rule
